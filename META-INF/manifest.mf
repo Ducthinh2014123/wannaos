@@ -1,0 +1,122 @@
+Manifest-Version: 1.0
+
+Name: manifest.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 8/iw+x++5tpIU1Pzl8Pl9so+UFI=
+SHA256-Digest: pJSjglKGJyCvipWyXlYz5NEx/GvDGrs7avc3MwkTBrM=
+
+Name: newtab.html
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 2+s2l+F67DTv9/redWtPvlpMmLI=
+SHA256-Digest: w+A6BtKzIyXS0T6qfv8ovhnQADdVlZ6uzWgSHp/B0+E=
+
+Name: assets/icons/icon48.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 2jmj7l5rSw0yVb/vlWAYkK/YBwk=
+SHA256-Digest: 47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+
+Name: assets/icons/icon16.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 2jmj7l5rSw0yVb/vlWAYkK/YBwk=
+SHA256-Digest: 47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+
+Name: assets/icons/icon128.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 2jmj7l5rSw0yVb/vlWAYkK/YBwk=
+SHA256-Digest: 47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+
+Name: assets/sounds/boot.mp3
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: RvrLhIpJ0X9GyAx3+NDc7EukQHs=
+SHA256-Digest: JBJA+/ydpZuLCuJiiPwqow0tvg1d1/C3oYfRs4+i/kU=
+
+Name: assets/sounds/hdd.mp3
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: KCdpiouuoaHmcde6d0cDGUPoBYs=
+SHA256-Digest: ezLpmHvtMqVWqui4Xl7i14CECefXUo4loxJk/meJAG8=
+
+Name: core/apps.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: XmDDhF5R3k9x53gqSmqG0ocJs70=
+SHA256-Digest: Zv990ATRT9849uXLyqEi0zf0iyN4enIXQh6WvlQnsI8=
+
+Name: core/boot.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: /p/AQa6yD3dgTZnX6f9bg7cOteU=
+SHA256-Digest: n00IT1Ptn5SFwcvtf5lkK8CzHmoJ/CG1VTmPUZ124JI=
+
+Name: core/themes.css
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 5BRf/+vBxgLz5Yat8zaWQI8LEJ0=
+SHA256-Digest: 29mQuksbprqp9H9HrlDE87XMnEpMuedWhs+7hqRTzSA=
+
+Name: core/desktop.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: K0/bR5H+B/pyVg3IjBpR37IZafM=
+SHA256-Digest: EYqLoCAE59Jph93JdemKHdQVVo7rckIIVD8Heahcfas=
+
+Name: core/filesystem.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: pJ9/LwtOPPIUXtSID3vsO5/tZrc=
+SHA256-Digest: Sk6TmdwHPY+rPbwNCQ3rIcSRCsp1G9MyThAtoAYuQsc=
+
+Name: core/winbox.min.css
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: +Ek9hJRnzrP6vKZ5pMgvTUrq1Q4=
+SHA256-Digest: nWty3F8Dg+wCF81OoVXGX1zkOK8ZEL2bVI5HCCuDtCQ=
+
+Name: core/windows.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: SwHg9JuodQQ2VA2fDBQNmu5W9PA=
+SHA256-Digest: VmrSVW4HeYOJs4dtHKWEJpjhUmpxpb8mAtwir0wlSn4=
+
+Name: core/taskbar.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: PLGiOGiR6XSDEUShhtaYvv6AGOI=
+SHA256-Digest: HuJPFSS+AVeqjgDzWdGw50571a/OywQ/q4bfKaaT7PY=
+
+Name: core/init.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Y1xmEiikg86/907QHvJJycm7mqc=
+SHA256-Digest: P/8NkrzRg1kASoos5KgJrrtUH/lZsEdbKvdLnY/mxtE=
+
+Name: core/winbox.bundle.min.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Gfo5K2qUIo6/vTb3RSvx19HjHi4=
+SHA256-Digest: noeHYlIdwmT3T271aPmD33i7dZlKaDeKazwJeS4lyOA=
+
+Name: apps/explorer/explorer.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: YRZxuwb48kkv21gFa4mRaaeCKDU=
+SHA256-Digest: DfEUa6yz2wj4mZU+HimM8VitWi5oHdJSBvIz5X6RVMo=
+
+Name: apps/terminal/terminal.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: kKkhtkDyzL7isayl7gmbG9CnUAw=
+SHA256-Digest: lpSZmg0ORVvAve0+CE2nkXecM6DQgWl2CzWSNVgyeKc=
+
+Name: apps/decryptor/decryptor.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: PlIaz2clYGLLJVDa9bijRQt7Wsk=
+SHA256-Digest: zWcaSRg+w2b+2ouKHb7z2bnN275zOSPWd/iEcOO712o=
+
+Name: apps/notepad/notepad.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: NiTzSiHZS8uDO5m6Xb7B+0oyRY0=
+SHA256-Digest: ZYIMCttTwtopKQvDA9MslXVzO08qMxCzkNnPYXwfDk0=
+
+Name: apps/browser/browser.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: oIqgacoGYhHan66IbmahQij1kFI=
+SHA256-Digest: YeMepPGckE6YKRL9pajFv5Oalq+T2Pt5j2B19Y+0ydk=
+
+Name: META-INF/cose.manifest
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: v+xqn63GWZ4oySrrO4sh61FzOJE=
+SHA256-Digest: /iTkHD3yotsrLt2+8iPpQ4e4Vb7ZUtql1F4fIqgCg0M=
+
+Name: META-INF/cose.sig
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: C4FxDfkDczFhvdw0zg5QwF3/eMg=
+SHA256-Digest: l4BQekXS0LJfsWrp+RzyuJ4Ce8xJJIF76Ra4U31FnfQ=
+

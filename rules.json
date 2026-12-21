@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "responseHeaders": [
+        { "header": "x-frame-options", "operation": "remove" },
+        { "header": "content-security-policy", "operation": "remove" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "*",
+      "excludedInitiatorDomains": ["youtube-bvq.pages.dev"],
+      "resourceTypes": ["sub_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Referer", "operation": "set", "value": "https://music.youtube.com/" },
+        { "header": "Origin", "operation": "set", "value": "https://music.youtube.com" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "*music.youtube.com*",
+      "resourceTypes": ["sub_frame", "xmlhttprequest"]
+    }
+  }
+]

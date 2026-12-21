@@ -1,0 +1,887 @@
+/* =========================================
+   WANNAOS — COMPLETE THEME & STYLES
+   Red-Black Ransomware Aesthetic
+   ========================================= */
+
+:root {
+  --red:        #ff0000;
+  --red-dim:    #cc0000;
+  --red-dark:   #8a0000;
+  --red-glow:   rgba(255,0,0,0.5);
+  --red-faint:  rgba(255,0,0,0.1);
+  --black:      #000000;
+  --dark:       #0a0000;
+  --darker:     #050000;
+  --panel:      rgba(10,0,0,0.92);
+  --border:     #ff0000;
+  --text:       #ff4444;
+  --text-dim:   #aa2222;
+  --text-muted: #662222;
+  --green:      #00ff41;
+  --taskbar-h:  40px;
+  --font-mono:  'Share Tech Mono', 'Courier New', monospace;
+  --font-vt:    'VT323', monospace;
+  --font-orb:   'Orbitron', sans-serif;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--black);
+  font-family: var(--font-mono);
+  color: var(--text);
+  cursor: default;
+}
+
+/* ===== HIDDEN ===== */
+.hidden { display: none !important; }
+
+/* =========================================
+   BOOT SCREEN
+   ========================================= */
+#bootScreen {
+  position: fixed; inset: 0;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 99999;
+  overflow: hidden;
+}
+
+.boot-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 32px;
+  z-index: 2;
+}
+
+.boot-logo { text-align: center; }
+
+.boot-skull {
+  font-size: 80px;
+  animation: skull-pulse 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px #ff0000);
+}
+
+@keyframes skull-pulse {
+  0%,100% { transform: scale(1); filter: drop-shadow(0 0 20px #ff0000); }
+  50%      { transform: scale(1.08); filter: drop-shadow(0 0 40px #ff0000); }
+}
+
+.boot-title {
+  font-family: var(--font-orb);
+  font-size: 52px; font-weight: 700;
+  color: #ff0000;
+  text-shadow: 0 0 30px #ff0000, 0 0 60px #ff000066;
+  letter-spacing: 6px;
+  margin-top: 16px;
+}
+
+.boot-sub {
+  font-family: var(--font-mono);
+  font-size: 14px; color: #882222; letter-spacing: 3px;
+  margin-top: 6px;
+}
+
+.boot-bar-wrap { width: 360px; text-align: center; }
+
+.boot-bar {
+  width: 100%; height: 6px;
+  background: #1a0000;
+  border: 1px solid #440000;
+  border-radius: 3px; overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.boot-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #8a0000, #ff0000, #ff4400);
+  box-shadow: 0 0 10px #ff0000;
+  transition: width 0.3s ease;
+}
+
+.boot-status {
+  font-size: 12px; color: #882222; letter-spacing: 1px;
+  min-height: 18px;
+}
+
+.boot-copy { font-size: 10px; color: #441111; letter-spacing: 1px; }
+
+.boot-scanlines {
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 3px,
+    rgba(0,0,0,0.15) 3px, rgba(0,0,0,0.15) 4px
+  );
+  z-index: 1;
+}
+
+/* =========================================
+   BSOD
+   ========================================= */
+#bsodScreen {
+  position: fixed; inset: 0;
+  background: #0000aa;
+  color: #ffffff;
+  font-family: 'Courier New', monospace;
+  font-size: 14px; line-height: 1.6;
+  padding: 40px;
+  z-index: 99998;
+  overflow: hidden;
+}
+
+.bsod-inner { max-width: 680px; }
+.bsod-header { font-weight: bold; }
+.bsod-error { font-size: 18px; font-weight: bold; }
+.bsod-tech { font-family: 'Courier New', monospace; color: #ffffff; }
+.bsod-collecting { color: #aaaaff; }
+.bsod-pct { margin-top: 8px; }
+
+/* =========================================
+   DESKTOP
+   ========================================= */
+#desktop {
+  position: fixed; inset: 0;
+  padding-bottom: var(--taskbar-h);
+  background: #000;
+  overflow: hidden;
+}
+
+/* Wallpaper loaded dynamically */
+#desktop::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(120,0,0,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(80,0,0,0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #050000 0%, #0a0000 50%, #030000 100%);
+  z-index: 0;
+}
+
+/* CRT Overlay */
+.crt-overlay {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse at center,
+    transparent 60%,
+    rgba(0,0,0,0.4) 100%
+  );
+  animation: crt-flicker 8s ease-in-out infinite;
+}
+
+@keyframes crt-flicker {
+  0%,95%,100% { opacity: 1; }
+  96% { opacity: 0.97; }
+  97% { opacity: 1; }
+  98% { opacity: 0.95; }
+}
+
+/* Scanlines */
+.scanlines {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 2px,
+    rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px
+  );
+}
+
+/* =========================================
+   DESKTOP ICONS
+   ========================================= */
+.desktop-icons {
+  position: absolute; inset: 0;
+  padding: 16px;
+  display: flex; flex-direction: column; flex-wrap: wrap;
+  gap: 8px; align-content: flex-start;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.desktop-icon {
+  width: 80px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  pointer-events: all;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.desktop-icon:hover {
+  background: rgba(255,0,0,0.12);
+  border-color: rgba(255,0,0,0.3);
+}
+
+.desktop-icon.selected {
+  background: rgba(255,0,0,0.2);
+  border-color: rgba(255,0,0,0.5);
+}
+
+.desktop-icon .icon-img {
+  font-size: 36px;
+  filter: drop-shadow(0 0 8px rgba(255,0,0,0.6));
+  line-height: 1;
+}
+
+.desktop-icon .icon-label {
+  font-size: 11px; color: #fff;
+  text-align: center; word-break: break-word;
+  text-shadow: 1px 1px 2px #000, 0 0 8px rgba(255,0,0,0.8);
+  line-height: 1.3;
+}
+
+/* =========================================
+   CONTEXT MENU
+   ========================================= */
+.context-menu {
+  position: fixed;
+  background: #0d0000;
+  border: 1px solid #ff0000;
+  box-shadow: 0 4px 20px rgba(255,0,0,0.3), inset 0 0 20px rgba(255,0,0,0.03);
+  min-width: 200px;
+  z-index: 50000;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.ctx-item {
+  padding: 8px 16px;
+  cursor: pointer;
+  color: #ff4444;
+  transition: background 0.1s;
+}
+
+.ctx-item:hover { background: rgba(255,0,0,0.15); color: #fff; }
+
+.ctx-sep {
+  height: 1px;
+  background: #330000;
+  margin: 2px 8px;
+}
+
+/* =========================================
+   NOTIFICATIONS
+   ========================================= */
+#notifArea {
+  position: fixed;
+  bottom: calc(var(--taskbar-h) + 12px);
+  right: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 40000;
+  pointer-events: none;
+}
+
+.notif {
+  background: #0d0000;
+  border: 1px solid #ff0000;
+  box-shadow: 0 0 20px rgba(255,0,0,0.3);
+  padding: 10px 14px;
+  min-width: 260px; max-width: 320px;
+  font-size: 12px; color: #ff4444;
+  pointer-events: all;
+  animation: notif-in 0.3s ease;
+}
+
+@keyframes notif-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.notif-title { font-weight: bold; color: #ff0000; margin-bottom: 4px; font-size: 13px; }
+.notif-close { float: right; cursor: pointer; color: #882222; padding-left: 8px; }
+.notif-close:hover { color: #ff0000; }
+
+/* =========================================
+   TASKBAR
+   ========================================= */
+#taskbar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--taskbar-h);
+  background: linear-gradient(to bottom, #5aa2ff 0%, #3d7be0 45%, #245ed1 46%, #1941a5 100%);
+  border-top: 1px solid #9fd0ff;
+  display: flex; align-items: center;
+  z-index: 30000;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.3);
+  overflow: hidden;
+}
+
+/* Start button */
+#startBtn {
+  height: 34px; min-width: 94px;
+  margin-left: 3px;
+  background: linear-gradient(to bottom, #52d152 0%, #33aa33 50%, #1f7d1f 100%);
+  border: 1px solid #0b5a0b;
+  border-radius: 0 12px 12px 0;
+  color: white;
+  font-family: Tahoma, sans-serif; font-size: 15px; font-weight: bold;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 2px 2px 4px rgba(0,0,0,0.4);
+  transition: 0.1s;
+  outline: none;
+}
+
+#startBtn:hover { filter: brightness(1.1); }
+#startBtn:active { transform: translateY(1px); }
+
+.start-icon { font-size: 18px; }
+.start-text { font-weight: bold; }
+
+/* Taskbar apps area */
+#taskbarApps {
+  flex: 1;
+  display: flex; align-items: center; gap: 3px;
+  padding: 0 6px;
+  overflow-x: auto; overflow-y: hidden;
+  height: 100%;
+}
+
+#taskbarApps::-webkit-scrollbar { height: 3px; }
+#taskbarApps::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); }
+
+.tb-app {
+  height: 30px; min-width: 120px; max-width: 160px;
+  background: linear-gradient(to bottom, #3a6fd8, #2952b8);
+  border: 1px solid #1a3a9e;
+  border-radius: 3px;
+  color: white;
+  font-family: Tahoma, sans-serif; font-size: 11px;
+  display: flex; align-items: center; gap: 5px;
+  padding: 0 8px;
+  cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+  transition: 0.1s;
+  flex-shrink: 0;
+}
+
+.tb-app:hover { filter: brightness(1.1); }
+
+.tb-app.active {
+  background: linear-gradient(to bottom, #1a3fa0, #2450c0);
+  border-color: #0d2880;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* System Tray */
+#systemTray {
+  display: flex; align-items: center; gap: 6px;
+  background: linear-gradient(to bottom, #1a50c8, #1238a0);
+  height: 100%; padding: 0 10px;
+  border-left: 1px solid #0d2880;
+  font-size: 14px;
+}
+
+.tray-icon { cursor: pointer; }
+.tray-icon:hover { filter: brightness(1.3); }
+
+#trayClock {
+  font-family: Tahoma, sans-serif; font-size: 11px;
+  color: white; text-align: center; line-height: 1.3;
+  white-space: nowrap; cursor: default;
+}
+
+/* =========================================
+   START MENU
+   ========================================= */
+#startMenu {
+  position: fixed;
+  bottom: var(--taskbar-h);
+  left: 0;
+  width: 440px;
+  background: #0d0000;
+  border: 1px solid #ff0000;
+  border-bottom: none;
+  box-shadow: 4px -4px 20px rgba(255,0,0,0.3);
+  z-index: 29999;
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+
+.sm-header {
+  background: linear-gradient(135deg, #3a0000 0%, #8a0000 50%, #3a0000 100%);
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 2px solid #ff0000;
+}
+
+.sm-avatar { font-size: 40px; filter: drop-shadow(0 0 10px #ff0000); }
+
+.sm-username { font-size: 18px; color: #fff; font-weight: bold; }
+.sm-hostname { font-size: 11px; color: #ff8888; }
+
+.sm-body {
+  display: flex;
+  min-height: 280px;
+}
+
+.sm-left {
+  flex: 1;
+  background: #0d0000;
+  border-right: 1px solid #330000;
+  padding: 8px 0;
+}
+
+.sm-right {
+  width: 180px;
+  background: #050000;
+  padding: 8px 0;
+}
+
+.sm-section-title {
+  font-size: 10px; color: #882222;
+  padding: 4px 14px 6px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #220000;
+  margin-bottom: 4px;
+}
+
+.sm-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 14px;
+  color: #ff8888; font-size: 13px;
+  cursor: pointer; transition: 0.1s;
+}
+
+.sm-item:hover { background: rgba(255,0,0,0.15); color: #fff; }
+
+.sm-item-r {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 12px;
+  color: #ff8888; font-size: 12px;
+  cursor: pointer; transition: 0.1s;
+}
+
+.sm-item-r:hover { background: rgba(255,0,0,0.15); color: #fff; }
+.sm-item-r.red { color: #ff4444; }
+.sm-item-r.red:hover { background: rgba(255,0,0,0.25); color: #fff; }
+
+.sm-sep { height: 1px; background: #220000; margin: 4px 0; }
+
+.sm-footer {
+  background: #050000;
+  border-top: 1px solid #330000;
+  padding: 8px 14px;
+}
+
+.sm-footer-text {
+  font-size: 10px; color: #660000;
+  letter-spacing: 2px; text-align: center;
+  animation: blink 1.5s step-start infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* =========================================
+   WINBOX OVERRIDES — WANNACRY THEME
+   ========================================= */
+.winbox {
+  border: 1px solid #ff0000 !important;
+  box-shadow: 0 0 30px rgba(255,0,0,0.4), inset 0 0 20px rgba(255,0,0,0.03) !important;
+  background: #0d0000 !important;
+  font-family: var(--font-mono) !important;
+}
+
+.wb-header {
+  background: linear-gradient(90deg, #220000, #8a0000, #220000) !important;
+  border-bottom: 1px solid #ff0000 !important;
+  padding: 0 8px !important;
+}
+
+.wb-title {
+  color: #ffffff !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  letter-spacing: 1px !important;
+}
+
+.wb-body {
+  background: #0d0000 !important;
+  color: #ff4444 !important;
+  overflow: auto !important;
+}
+
+.wb-n, .wb-s, .wb-w, .wb-e,
+.wb-nw, .wb-ne, .wb-sw, .wb-se {
+  background: transparent !important;
+}
+
+/* =========================================
+   GLITCH EFFECT
+   ========================================= */
+@keyframes glitch {
+  0%   { clip-path: inset(0 0 95% 0); transform: translate(-3px, 0); }
+  20%  { clip-path: inset(40% 0 50% 0); transform: translate(3px, 0); }
+  40%  { clip-path: inset(70% 0 20% 0); transform: translate(-3px, 0); }
+  60%  { clip-path: inset(20% 0 70% 0); transform: translate(3px, 0); }
+  80%  { clip-path: inset(90% 0 1% 0); transform: translate(-3px, 0); }
+  100% { clip-path: inset(0 0 95% 0); transform: translate(0, 0); }
+}
+
+.glitch-fx::before, .glitch-fx::after {
+  content: attr(data-text);
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+.glitch-fx::before {
+  color: #ff0000;
+  animation: glitch 0.3s infinite;
+}
+
+.glitch-fx::after {
+  color: #00ffff;
+  animation: glitch 0.3s 0.1s infinite reverse;
+}
+
+/* =========================================
+   APP STYLES — DECRYPTOR
+   ========================================= */
+.app-decryptor {
+  height: 100%;
+  display: flex; flex-direction: column;
+  background: #0d0000;
+  font-family: var(--font-mono);
+  color: #ff4444;
+  overflow: hidden;
+}
+
+.dcr-header {
+  background: linear-gradient(135deg, #1a0000, #3a0000);
+  padding: 16px 20px;
+  text-align: center;
+  border-bottom: 2px solid #ff0000;
+}
+
+.dcr-skull { font-size: 48px; filter: drop-shadow(0 0 15px #ff0000); }
+.dcr-title {
+  font-family: var(--font-orb);
+  font-size: 20px; color: #ff0000;
+  text-shadow: 0 0 20px #ff0000;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+.dcr-sub { font-size: 11px; color: #882222; letter-spacing: 2px; margin-top: 4px; }
+
+.dcr-body {
+  flex: 1; display: flex; gap: 0;
+  overflow: hidden;
+}
+
+.dcr-left {
+  width: 220px; flex-shrink: 0;
+  border-right: 1px solid #330000;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.dcr-right {
+  flex: 1;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+  overflow: auto;
+}
+
+.dcr-panel {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid #440000;
+  padding: 10px;
+}
+
+.dcr-panel-title {
+  font-size: 10px; color: #882222;
+  letter-spacing: 2px; border-bottom: 1px dashed #330000;
+  padding-bottom: 4px; margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.dcr-clock {
+  background: #000;
+  color: #ff0000;
+  font-family: var(--font-vt);
+  font-size: 28px;
+  text-align: center; padding: 6px;
+  border: 1px solid #440000;
+  letter-spacing: 2px;
+  box-shadow: inset 0 0 10px rgba(255,0,0,0.2);
+}
+
+.dcr-bar-wrap {
+  height: 10px; background: #1a0000;
+  border: 1px solid #440000; overflow: hidden;
+  margin-top: 6px;
+}
+
+.dcr-bar-fill {
+  height: 100%;
+  background: repeating-linear-gradient(45deg, #8a0000, #8a0000 10px, #ff0000 10px, #ff0000 20px);
+  background-size: 40px 40px;
+  animation: stripes 1.5s linear infinite;
+}
+
+@keyframes stripes {
+  from { background-position: 0 0; }
+  to   { background-position: 40px 0; }
+}
+
+.dcr-ransom {
+  font-size: 15px; color: #ff3333; font-weight: bold;
+  text-align: center; padding: 8px;
+  border: 1px solid #660000;
+  background: rgba(255,0,0,0.05);
+}
+
+.dcr-info-row {
+  display: flex; justify-content: space-between;
+  font-size: 11px; padding: 3px 0;
+  border-bottom: 1px solid #1a0000;
+  color: #cc3333;
+}
+
+.dcr-big-msg {
+  background: rgba(255,0,0,0.05);
+  border: 1px solid #440000;
+  padding: 12px;
+  font-size: 12px; line-height: 1.7; color: #ff6666;
+}
+
+.dcr-input {
+  width: 100%; background: #000; border: 1px solid #440000;
+  color: #ff4444; font-family: var(--font-mono); font-size: 13px;
+  padding: 8px; outline: none;
+}
+
+.dcr-input:focus { border-color: #ff0000; box-shadow: 0 0 8px rgba(255,0,0,0.3); }
+
+.dcr-btn {
+  width: 100%; padding: 10px;
+  background: #ff0000; color: #000;
+  border: none; font-family: var(--font-mono); font-size: 13px;
+  font-weight: bold; letter-spacing: 2px;
+  cursor: pointer; text-transform: uppercase;
+  transition: 0.2s;
+}
+
+.dcr-btn:hover { background: #cc0000; box-shadow: 0 0 15px rgba(255,0,0,0.5); }
+.dcr-btn.secondary {
+  background: transparent; color: #ff4444;
+  border: 1px solid #440000;
+}
+.dcr-btn.secondary:hover { background: rgba(255,0,0,0.1); }
+
+.dcr-footer {
+  padding: 8px 16px;
+  border-top: 1px solid #330000;
+  display: flex; justify-content: space-between;
+  font-size: 10px; color: #660000;
+}
+
+.dcr-warn-blink {
+  animation: blink 1s step-start infinite;
+  color: #ff0000; font-weight: bold; font-size: 11px;
+}
+
+/* =========================================
+   APP STYLES — TERMINAL
+   ========================================= */
+.app-terminal {
+  height: 100%;
+  background: #000;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--green);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.term-output {
+  flex: 1; overflow-y: auto;
+  padding: 10px 14px;
+  line-height: 1.7;
+}
+
+.term-output::-webkit-scrollbar { width: 6px; }
+.term-output::-webkit-scrollbar-thumb { background: #003300; }
+
+.term-line { white-space: pre-wrap; word-break: break-all; }
+.term-line.cmd { color: #00ff41; }
+.term-line.out { color: #00cc33; }
+.term-line.err { color: #ff4444; }
+.term-line.warn { color: #ffaa00; }
+.term-line.info { color: #4488ff; }
+
+.term-input-row {
+  display: flex; align-items: center;
+  padding: 6px 14px;
+  border-top: 1px solid #003300;
+  background: #000;
+  gap: 6px;
+}
+
+.term-prompt { color: #ff0000; white-space: nowrap; font-size: 13px; }
+
+.term-input {
+  flex: 1; background: transparent;
+  border: none; outline: none;
+  color: var(--green); font-family: var(--font-mono); font-size: 13px;
+  caret-color: var(--green);
+}
+
+/* =========================================
+   APP STYLES — EXPLORER
+   ========================================= */
+.app-explorer {
+  height: 100%;
+  display: flex; flex-direction: column;
+  background: #0a0000;
+  font-family: var(--font-mono);
+  color: #ff4444;
+  overflow: hidden;
+}
+
+.exp-toolbar {
+  background: linear-gradient(to bottom, #1a0000, #0d0000);
+  border-bottom: 1px solid #330000;
+  padding: 6px 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.exp-btn {
+  background: #0d0000; border: 1px solid #440000;
+  color: #ff4444; font-size: 11px; padding: 3px 10px;
+  cursor: pointer; font-family: var(--font-mono);
+  transition: 0.1s;
+}
+
+.exp-btn:hover { background: rgba(255,0,0,0.1); border-color: #ff0000; }
+
+.exp-path {
+  flex: 1; background: #000; border: 1px solid #330000;
+  color: #ff8888; font-size: 12px; padding: 3px 8px;
+  font-family: var(--font-mono);
+}
+
+.exp-body {
+  flex: 1; display: flex; overflow: hidden;
+}
+
+.exp-sidebar {
+  width: 160px; flex-shrink: 0;
+  background: #050000;
+  border-right: 1px solid #220000;
+  padding: 8px 0;
+  overflow-y: auto;
+}
+
+.exp-tree-item {
+  padding: 5px 12px;
+  font-size: 12px; cursor: pointer; color: #cc3333;
+  transition: 0.1s;
+}
+
+.exp-tree-item:hover { background: rgba(255,0,0,0.1); color: #ff4444; }
+.exp-tree-item.active { background: rgba(255,0,0,0.15); color: #fff; }
+
+.exp-main {
+  flex: 1; overflow-y: auto; padding: 10px;
+  display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start;
+}
+
+.exp-item {
+  width: 80px; padding: 8px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  cursor: pointer; border: 1px solid transparent;
+  border-radius: 3px; transition: 0.1s;
+}
+
+.exp-item:hover { background: rgba(255,0,0,0.1); border-color: rgba(255,0,0,0.3); }
+.exp-item.selected { background: rgba(255,0,0,0.2); border-color: rgba(255,0,0,0.5); }
+
+.exp-item-icon { font-size: 30px; }
+.exp-item-name { font-size: 10px; text-align: center; word-break: break-word; color: #ff8888; }
+
+.exp-status {
+  padding: 4px 10px;
+  border-top: 1px solid #220000;
+  font-size: 10px; color: #662222;
+  background: #050000;
+}
+
+/* =========================================
+   APP STYLES — NOTEPAD
+   ========================================= */
+.app-notepad {
+  height: 100%;
+  display: flex; flex-direction: column;
+  background: #0d0000;
+}
+
+.np-toolbar {
+  background: #0a0000;
+  border-bottom: 1px solid #330000;
+  padding: 4px 8px;
+  display: flex; gap: 4px;
+  font-size: 12px; color: #882222;
+}
+
+.np-menu {
+  padding: 3px 8px; cursor: pointer;
+  border: 1px solid transparent;
+}
+.np-menu:hover { background: rgba(255,0,0,0.1); border-color: #440000; color: #ff4444; }
+
+.np-textarea {
+  flex: 1; resize: none;
+  background: #000; color: #ff4444;
+  border: none; outline: none;
+  font-family: var(--font-mono); font-size: 13px;
+  padding: 10px 14px; line-height: 1.7;
+}
+
+.np-status {
+  padding: 3px 10px; font-size: 10px; color: #662222;
+  border-top: 1px solid #220000; background: #050000;
+}
+
+/* =========================================
+   APP STYLES — BROWSER
+   ========================================= */
+.app-browser {
+  height: 100%;
+  display: flex; flex-direction: column;
+  background: #0d0000;
+}
+
+.br-toolbar {
+  background: #0a0000;
+  border-bottom: 1px solid #330000;
+  padding: 6px 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.br-btn {
+  background: #0d0000; border: 1px solid #440000;
+  color: #ff4444; font-size: 14px; width: 28px; height: 26px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); transition: 0.1s;
+}
+
+.br-btn:hover { background: rgba(255,0,0,0.1); border-color: #ff0000; }
+
+.br-url {
+  flex: 1; background: #000; border: 1px solid #330000;
+  color: #ff8888; font-size: 12px; padding: 4px 10px;
+  font-family: var(--font-mono); outline: none;
+}
+
+.br-url:focus { border-color: #ff0000; }
+
+.br-iframe {
+  flex: 1; border: none;
+  background: #fff;
+}
