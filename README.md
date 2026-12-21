@@ -31,7 +31,6 @@ It is **not** a real operating system, hypervisor, or replacement for Windows, L
 - Interactive terminal with simulated commands (`neofetch`, `fastfetch`, `htop`, `sudo apt update`, `sudo kill`, kernel update output).
 - Built-in simulated applications: WannaDecryptor 2.0, File Explorer, Notepad, Browser, and Python support via Pyodide.
 - Dual-mode execution: Chrome extension (`newtab.html`) and standalone web demo (`demo-live.html`) using a `localStorage` compatibility shim (`demo-shim.js`).
-- Static deployment with no build step or backend server required.
 
 ## Desktop Environment
 
@@ -107,3 +106,31 @@ wannaos/
 ├── core/               # Window manager, desktop, taskbar, filesystem, boot, themes
 ├── apps/               # Built-in apps (terminal, explorer, notepad, browser, decryptor, pyodide)
 └── assets/             # Static icons and media assets
+```
+
+## Running Locally
+
+No build tools, package managers, or bundlers are required. Serve the directory with any static HTTP server:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open:
+
+- Landing page: `http://localhost:8080/`
+- Desktop demo: `http://localhost:8080/demo-live.html`
+
+## Technical Limitations
+
+- **External iframe blocking in web demo mode:** Many sites (including DuckDuckGo and Google) send `X-Frame-Options` or `Content-Security-Policy: frame-ancestors` headers that block embedding inside an `<iframe>`. In Chrome extension mode, `rules.json` handles header modification via `declarativeNetRequest`. In the standalone web demo (`demo-live.html`), browser security prevents bypassing these headers client-side, so those sites refuse to connect inside the simulated Browser app.
+- **No host OS access:** The simulation cannot access your real filesystem, hardware, or operating system processes.
+- **Local persistence only:** State stored via `demo-shim.js` is saved in the browser's `localStorage` and cleared if site data is removed.
+
+## Disclaimer
+
+WannaOS is an educational and entertainment simulation inspired by the WannaCry aesthetic. It is **not** malware, does not contain ransomware functionality, and does not encrypt, modify, or exfiltrate real files.
+
+## License
+
+No license file is currently included in this repository. Add a `LICENSE` file if you intend to specify reuse and redistribution terms.
