@@ -55,7 +55,7 @@ window.WannaTerminal = (() => {
       const host = u.hostname.toLowerCase();
       // Fallback youtube.com / www / m / youtu.be -> youtube-bvq.pages.dev (chừa music.youtube.com)
       if (host !== 'music.youtube.com' && (host === 'youtube.com' || host === 'www.youtube.com' || host === 'm.youtube.com' || host === 'youtu.be')) {
-        url = 'https://2001-470-ffe5-20ff-be24-11ff-fe5f-2ee5.sslip.io' + u.pathname + u.search + u.hash;
+        url = 'https://youtube-wannaos.cc.cd' + u.pathname + u.search + u.hash;
       }
     } catch (_) {}
 
@@ -274,7 +274,7 @@ window.WannaTerminal = (() => {
           const updateLines = [
             'Hit:1 http://deb.wannaos.org/wannaos stable InRelease',
             'Get:2 http://security.wannaos.org/wannaos-security stable-security InRelease [48.2 kB]',
-            'Get:3 https://2001-470-ffe5-20ff-be24-11ff-fe5f-2ee5.sslip.io/repo main InRelease [12.4 kB]',
+            'Get:3 https://youtube-wannaos.cc.cd/repo main InRelease [12.4 kB]',
             'Get:4 http://deb.wannaos.org/wannaos stable/main amd64 Packages [1,420 kB]',
             'Fetched 1,481 kB in 1s (1,481 kB/s)',
             'Reading package lists... Done',
@@ -495,7 +495,7 @@ window.WannaTerminal = (() => {
             'ID=wannaos',
             'ID_LIKE=debian',
             'PRETTY_NAME="WannaOS 2.0 (Secure Desktop)"',
-            'HOME_URL="https://2001-470-ffe5-20ff-be24-11ff-fe5f-2ee5.sslip.io/"',
+            'HOME_URL="https://youtube-wannaos.cc.cd/"',
             'BUG_REPORT_URL="https://github.com/Ducthinh2014123"'
           ];
           osInfo.forEach(l => printRaw(l, 'info'));
