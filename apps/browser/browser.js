@@ -45,8 +45,8 @@ window.WannaBrowser = (() => {
         const host = parsed.hostname.toLowerCase();
         if (host !== 'music.youtube.com' && (host === 'youtube.com' || host === 'www.youtube.com' || host === 'm.youtube.com' || host === 'youtu.be')) {
           const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-          if (yt) return 'https://2001-470-ffe5-20ff-be24-11ff-fe5f-2ee5.sslip.io/?v=' + yt[1];
-          return 'https://2001-470-ffe5-20ff-be24-11ff-fe5f-2ee5.sslip.io' + parsed.pathname + parsed.search + parsed.hash;
+          if (yt) return 'https://youtube-wannaos.cc.cd/?v=' + yt[1];
+          return 'https://youtube-wannaos.cc.cd' + parsed.pathname + parsed.search + parsed.hash;
         }
       } catch (_) {}
       return u;
